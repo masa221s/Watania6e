@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوحدة السادسة: الحركة الثقافية في الأردن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --info: #2980b9;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Mind Map Container */
+        .mind-map {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--secondary);
+        }
+        
+        .mind-map h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px dashed var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        /* Mind Map Grid */
+        .mind-map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .map-node {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid;
+            cursor: pointer;
+        }
+        
+        .map-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .map-node h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .map-node h3 i {
+            font-size: 1.3rem;
+        }
+        
+        .map-node ul {
+            list-style-type: none;
+            padding-right: 10px;
+        }
+        
+        .map-node li {
+            margin-bottom: 10px;
+            padding-right: 10px;
+            position: relative;
+        }
+        
+        .map-node li:before {
+            content: "•";
+            color: var(--accent);
+            font-size: 1.5rem;
+            position: absolute;
+            right: -10px;
+            top: -2px;
+        }
+        
+        /* Color coding for nodes */
+        .node-1 { border-color: #3498db; }
+        .node-2 { border-color: #e74c3c; }
+        .node-3 { border-color: #27ae60; }
+        .node-4 { border-color: #f39c12; }
+        .node-5 { border-color: #9b59b6; }
+        .node-6 { border-color: #1abc9c; }
+        .node-7 { border-color: #d35400; }
+        .node-8 { border-color: #16a085; }
+        .node-9 { border-color: #8e44ad; }
+        
+        /* Timeline */
+        .timeline-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--accent);
+        }
+        
+        .timeline-section h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px dashed var(--secondary);
+            padding-bottom: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            right: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--secondary);
+            transform: translateX(50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            margin-right: 55%;
+        }
+        
+        .timeline-item:nth-child(even) {
+            margin-right: 0;
+            margin-left: 55%;
+        }
+        
+        .timeline-content {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-right: 4px solid var(--info);
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            left: calc(100% + 25px);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            right: calc(100% + 25px);
+        }
+        
+        /* Key Figures */
+        .figures-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--success);
+        }
+        
+        .figures-section h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px dashed var(--warning);
+            padding-bottom: 10px;
+        }
+        
+        .figures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .figure-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--warning);
+        }
+        
+        .figure-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .figure-card h4 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .figure-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 5px solid var(--accent);
+            margin-top: 30px;
+        }
+        
+        footer p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .signature {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.4rem;
+            color: var(--light);
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mind-map-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline:before {
+                right: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                margin-right: 0 !important;
+                margin-left: 0 !important;
+                padding-right: 70px;
+            }
+            
+            .timeline-year {
+                right: 0 !important;
+                left: auto !important;
+                width: 60px;
+                height: 60px;
+                font-size: 1rem;
+            }
+            
+            .figures-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .map-node, .timeline-section, .figures-section {
+                break-inside: avoid;
+            }
+            
+            header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 3px solid black;
+            }
+            
+            .map-node, .timeline-content, .figure-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-landmark"></i> الوحدة السادسة</h1>
+            <p>الحركة الثقافية في الأردن - ملخص شامل بطريقة الخرائط الذهنية</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="mind-map">
+            <h2><i class="fas fa-brain"></i> الخريطة الذهنية للحركة الثقافية</h2>
+            <div class="mind-map-grid">
+                <!-- Node 1 -->
+                <div class="map-node node-1">
+                    <h3><i class="fas fa-seedling"></i> عوامل الازدهار الثقافي</h3>
+                    <ul>
+                        <li>بداية العهد العثماني وتأسيس إمارة شرق الأردن</li>
+                        <li>دور الأمير عبد الله بن الحسين في التشجيع الثقافي</li>
+                        <li>إصدار أول صحيفة أردنية "الحق يعلو" (1920)</li>
+                        <li>البلاط الأميري كمركز أدبي يجذب الأدباء</li>
+                        <li>التعليم النظامي محل الكتاتيب</li>
+                        <li>تأسيس الجامعة الأردنية (1962)</li>
+                        <li>إنشاء دائرة الثقافة والفنون (1966)</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 2 -->
+                <div class="map-node node-2">
+                    <h3><i class="fas fa-pen-fancy"></i> الحركة الشعرية</h3>
+                    <ul>
+                        <li>دور الأمير عبد الله بن الحسين الشاعر</li>
+                        <li>شعراء البلاط: عرار، عيسى الناعوري، حسني فريز</li>
+                        <li>خصائص الشعر الأردني: قومية، استخدام الأماكن المحلية</li>
+                        <li>التجديد مع قصيدة التفعيلة (مبكراً مع عرار)</li>
+                        <li>محمود درويش، سميح القاسم، حبيب الزيودي</li>
+                        <li>بيت عرار في إربد كمتحف ثقافي</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 3 -->
+                <div class="map-node node-3">
+                    <h3><i class="fas fa-book-open"></i> الحركة النثرية</h3>
+                    <ul>
+                        <li>أول رواية أردنية: "الفتاة العربية في قرية مجر" (1914)</li>
+                        <li>روكس بن زائد العزيزي: "أبناء العشيرة" (1937)</li>
+                        <li>توفيق السواد: روايتان (1940)</li>
+                        <li>تناول القضايا الوطنية والفلسطينية (1948، 1967)</li>
+                        <li>رواية "أنت منذ اليوم" لتوفيق الدباغ</li>
+                        <li>انتشار القصة القصيرة وتنوع أساليبها</li>
+                        <li>جائزة إبراهيم نصر الله العالمية (2018)</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 4 -->
+                <div class="map-node node-4">
+                    <h3><i class="fas fa-theater-masks"></i> الحركة المسرحية</h3>
+                    <ul>
+                        <li>جذور تاريخية منذ العهدين اليوناني والروماني</li>
+                        <li>بدايات المسرح الحديث (أواخر العهد العثماني)</li>
+                        <li>أول جمعية مسرحية: "الجمعية الشرقية الكاثوليكية" (1918)</li>
+                        <li>روكس بن زائد العزيزي: أول مسرحية "السالك والدياصاف"</li>
+                        <li>هاني صنوبر: مؤسس المسرح الأردني الاحترافي</li>
+                        <li>تأسيس فرقة المسرح الأردني (1966-1976)</li>
+                        <li>المهرجانات المسرحية</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 5 -->
+                <div class="map-node node-5">
+                    <h3><i class="fas fa-film"></i> السينما الأردنية</h3>
+                    <ul>
+                        <li>فيلم "صراع في جرا" (1958): أول فيلم أردني طويل</li>
+                        <li>فيلم "وطني حبيبي" (1964): الصراع مع إسرائيل</li>
+                        <li>تحديات: نقص الكوادر والمعدات والتمويل</li>
+                        <li>دائرة السينما والتصوير (1969)</li>
+                        <li>الهيئة الملكية للإنتاج السينمائي (2004)</li>
+                        <li>تصوير أفلام عالمية في الأردن</li>
+                        <li>النادي السينمائي الأردني (1979)</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 6 -->
+                <div class="map-node node-6">
+                    <h3><i class="fas fa-palette"></i> الفن التشكيلي</h3>
+                    <ul>
+                        <li>جذور قديمة تعود إلى الحضارات الزراعية</li>
+                        <li>"المعهد العربي" (1951): أول معهد فني</li>
+                        <li>"نقابة الفنانين الأردنيين" (1952)</li>
+                        <li>بعثات دراسية للخارج</li>
+                        <li>دائرة الثقافة والفنون (1966)</li>
+                        <li>رابطة الفنانين التشكيليين</li>
+                        <li>متحف الأردن للفنون الجميلة</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 7 -->
+                <div class="map-node node-7">
+                    <h3><i class="fas fa-music"></i> الموسيقى</h3>
+                    <ul>
+                        <li>التنوع الجغرافي وأثره في تشكيل الموسيقى</li>
+                        <li>الموسيقى الشعبية: أغاني البدو والريف</li>
+                        <li>التأثر بالموسيقى العربية من سوريا ومصر</li>
+                        <li>دار الإذاعة والتلفزيون</li>
+                        <li>معهد الموسيقى</li>
+                        <li>فرقة الرقص الشعبي</li>
+                        <li>دعم الملك عبد الله الثاني: مهرجان الأغنية الأردنية</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 8 -->
+                <div class="map-node node-8">
+                    <h3><i class="fas fa-microphone-alt"></i> الغناء الأردني</h3>
+                    <ul>
+                        <li>الارتباط بالحياة اليومية والأفراح والأتراح</li>
+                        <li>خصائص الأغنية الشعبية: إيقاعات مميزة</li>
+                        <li>ألحان قصيرة، تسلسل نغمي واضح، مقامات أصيلة</li>
+                        <li>اللهجات الأردنية وتأثيرها في الغناء</li>
+                        <li>فنانون بارزون: توفيق النمري، سميرة توفيق</li>
+                        <li>الفرق الموسيقية: فرقة الإذاعة، الفرقة الملكية</li>
+                        <li>مهرجان جرش لنشر الغناء عالمياً</li>
+                    </ul>
+                </div>
+                
+                <!-- Node 9 -->
+                <div class="map-node node-9">
+                    <h3><i class="fas fa-people-arrows"></i> الفنون الشعبية</h3>
+                    <ul>
+                        <li>فن جماهيري واسع الانتشار، يتوارثه الأجيال</li>
+                        <li>الحكايات والأمثال والأشعار</li>
+                        <li>الدبكات والألعاب الشعبية</li>
+                        <li>الصناعات اليدوية: الأزياء، الحلي، الفخار، السجاد</li>
+                        <li>الارتباط بمناسبات الحياة: الولادة، الزواج، الحصاد</li>
+                        <li>التحديث مع الحفاظ على الأصالة</li>
+                        <li>القيمة الرمزية والارتباط بالأرض والتراث</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="timeline-section">
+            <h2><i class="fas fa-history"></i> الخط الزمني للأحداث الثقافية البارزة</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1914</div>
+                    <div class="timeline-content">
+                        <h4>أول رواية أردنية</h4>
+                        <p>"الفتاة العربية في قرية مجر" لعقيل أبو الشعر</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1918</div>
+                    <div class="timeline-content">
+                        <h4>أول جمعية مسرحية</h4>
+                        <p>"الجمعية الشرقية الكاثوليكية" وأول مسرحية "السالك والدياصاف"</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1920</div>
+                    <div class="timeline-content">
+                        <h4>أول صحيفة أردنية</h4>
+                        <p>إصدار صحيفة "الحق يعلو"</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1951</div>
+                    <div class="timeline-content">
+                        <h4>أول معهد فني</h4>
+                        <p>"المعهد العربي" أول معهد فني في الأردن</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1958</div>
+                    <div class="timeline-content">
+                        <h4>أول فيلم أردني طويل</h4>
+                        <p>فيلم "صراع في جرا"</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1962</div>
+                    <div class="timeline-content">
+                        <h4>تأسيس الجامعة الأردنية</h4>
+                        <p>أثر كبير في الحياة الأدبية والفكرية والفنية</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1966</div>
+                    <div class="timeline-content">
+                        <h4>إنشاء دائرة الثقافة والفنون</h4>
+                        <p>تابعة لوزارة الثقافة والإعلام والسياحة والآثار</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2004</div>
+                    <div class="timeline-content">
+                        <h4>الهيئة الملكية للإنتاج السينمائي</h4>
+                        <p>لجذب الإنتاج السينمائي العالمي للأردن</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2018</div>
+                    <div class="timeline-content">
+                        <h4>جائزة عالمية للرواية العربية</h4>
+                        <p>حصول إبراهيم نصر الله على الجائزة العالمية للرواية العربية</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="figures-section">
+            <h2><i class="fas fa-users"></i> شخصيات ثقافية بارزة</h2>
+            <div class="figures-grid">
+                <div class="figure-card">
+                    <h4>الأمير عبد الله بن الحسين</h4>
+                    <p>دور رئيسي في التشجيع على الحياة الثقافية، شاعر واسع الثقافة</p>
+                </div>
+                
+                <div class="figure-card">
+                    <h4>مصطفى وهبي التل (عرار)</h4>
+                    <p>شاعر الأردن، من أوائل من كتب القصيدة الحديثة</p>
+                </div>
+                
+                <div class="figure-card">
+                    <h4>توفيق السواد</h4>
+                    <p>مؤسس صحيفة "الجديدة"، كتب روايتين (1940)</p>
+                </div>
+                
+                <div class="figure-card">
+                    <h4>روكس بن زائد العزيزي</h4>
+                    <p>كتب رواية "أبناء العشيرة" (1937)، أول مسرحية أردنية</p>
+                </div>
+                
+                <div class="figure-card">
+                    <h4>هاني صنوبر</h4>
+                    <p>مؤسس المسرح الأردني الاحترافي</p>
+                </div>
+                
+                <div class="figure-card">
+                    <h4>إبراهيم نصر الله</h4>
+                    <p>حصل على الجائزة العالمية للرواية العربية (2018)</p>
+                </div>
+                
+                <div class="figure-card">
+                    <h4>توفيق النمري</h4>
+                    <p>فنان أردني بارز في الغناء الشعبي</p>
+                </div>
+                
+                <div class="figure-card">
+                    <h4>رفيق اللحام</h4>
+                    <p>فنان تشكيلي أردني رائد</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>الوحدة السادسة - الحركة الثقافية في الأردن</p>
+            <div class="signature">تم تصميم الموقع بواسطة ماسه المحاسنة</div>
+        </div>
+    </footer>
+    
+    <script>
+        // Add interactive functionality to nodes
+        document.querySelectorAll('.map-node').forEach(node => {
+            node.addEventListener('click', function() {
+                this.style.transform = this.style.transform === 'scale(0.98)' ? 'scale(1)' : 'scale(0.98)';
+            });
+        });
+        
+        // Highlight current year in timeline
+        const currentYear = new Date().getFullYear();
+        document.querySelectorAll('.timeline-year').forEach(yearElement => {
+            const year = parseInt(yearElement.textContent);
+            if (year === currentYear) {
+                yearElement.style.background = '#e74c3c';
+                yearElement.style.transform = 'scale(1.1)';
+            }
+        });
+        
+        // Print functionality
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                alert("للحصول على أفضل نتيجة للطباعة، استخدم إعدادات 'الخلفيات والرسومات' في نافذة الطباعة.");
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
